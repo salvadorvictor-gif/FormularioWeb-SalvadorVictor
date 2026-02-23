@@ -1,0 +1,187 @@
+/*Declaración de fuentes*/
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap");
+
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter", sans-serif;
+    background-color: #0d0d0f;
+    color: #f4f4f4;
+}
+
+/* Los estilos del hero(y de la pagina en general) están basados en los del museo nacional de Amsterdam*/
+
+.hero {
+    height: 500px;
+    background-image: url("https://img.getdailyart.com/91820/imgi_21_2025_NYR_23485_0066A_000(camille_pissarro_neige_et_givre_a_eragny104002).jpeg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    z-index: -1000;
+}
+/*Como en la práctica de responsive flexbox he utilizado un ::after para que la imagen de difumine hacia abajo*/
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.7),
+        rgba(13,13,15,1)
+    );
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    top: 40%;
+    transform: translateY(-40%); /*El titulo no quedaba centrado y un transform ha hecho el apaño*/
+}
+
+.hero-content h1 {
+    font-family: "Playfair Display", serif;
+    font-size: 64px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+.hero-content p {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #cccccc;
+    letter-spacing: 1px;
+}
+
+/* Estilos del formulario y estructura*/
+
+.reservaSeccion {
+    margin-top: -120px;
+    padding-bottom: 100px;
+}
+
+.reservaContenedor {
+    max-width: 1000px;
+    margin: auto;
+    background-color: #17171b;
+    padding: 60px;
+    border-radius: 6px;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+.reservaContenedor h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* Estilos de los inputs/checkbox */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+label,
+.campo {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: #bdbdbd;
+    text-transform: uppercase;
+}
+
+input,
+select {
+    padding: 14px;
+    background: #101013;
+    border: 1px solid #2a2a30;
+    color: white;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.radio-options {
+    margin-top: 6px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #f26a21;
+    box-shadow: 0 0 0 1px #f26a21;
+}
+
+
+.radio-options {
+    display: flex;
+    gap: 30px;
+}
+
+
+.checkbox {
+    margin-top: 20px;
+}
+
+/* Estilos del boton */
+
+button {
+    margin-top: 40px;
+    padding: 18px;
+    width: 100%;
+    background-color: #f26a21;
+    border: none;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#mensajeFinal {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/*Hover que he cogido de una practica que hice anteriormente con una pequeña "animación*/
+button:hover {
+    background-color: #ff7a33;
+    transform: translateY(-2px); 
+}
+
+/* Estilos de los errores utilizados en el .js */
+
+.correcto {
+    border-color: #71c3835c;
+    border-radius: 2px;
+    border-style: dashed;
+    padding: 5px;  
+}
+
+.error {
+    border-color: #cd1818b8;
+        
+}
+
+
+.error-mensaje {
+    font-size: 13px;
+    color: #ff4d4d;
+    min-height: 16px;
+    margin-top: 6px;
+}
+
+

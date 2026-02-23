@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserva Museo Molón</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+
+<body>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1>Museo Molón</h1>
+        <p>Reserva anticipada de entradas</p>
+    </div>
+</header>
+
+<main>
+    <section class="reservaSeccion">
+        <div class="reservaContenedor">
+
+            <h2>Selecciona tu visita</h2>
+
+            <form id="formReserva" novalidate>
+                <!--Div con los campos principales del formulario-->
+                <div class="grid">
+                    <!--nombre-->
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" required minlength="3" maxlength="50">
+                        <div class="error-mensaje"></div>
+                    </div>
+                    <!--email-->
+                    <div class="campo">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" required>
+                        <div class="error-mensaje"></div>
+                    </div>
+                    <!--numero visitantes-->
+                    <div class="campo">
+                        <label for="visitantes">Número de visitantes</label>
+                        <input type="number" id="visitantes" required min="1" max="10"> <!--He utilizado este tipo de input que no habiamos visto en clase que te permite escoger entre un rango de numeros-->
+                        <div class="error-mensaje"></div>
+                    </div>
+                    <!--Fecha-->
+                    <div class="campo">
+                        <label for="fecha">Fecha de visita</label>
+                        <input type="date" id="fecha" required>
+                        <div class="error-mensaje"></div>
+                    </div>
+                    <!--el tipo de entrada con un select-->
+                    <div class="campo">
+                        <label for="tipoEntrada">Tipo de entrada</label>
+                        <select id="tipoEntrada" required>
+                            <option value="">Seleccione una opción</option>
+                            <option value="general">General</option>
+                            <option value="estudiante">Estudiante</option>
+                            <option value="jubilado">Jubilado</option>
+                        </select>
+                        <div class="error-mensaje"></div>
+                    </div>
+                    <!--numero de carnet si es estudiante-->
+                    <div class="campo">
+                        <label for="carnet">Número de carnet (si aplica)</label>
+                        <input type="text" id="carnet" pattern="[A-Za-z0-9]{6,12}">
+                        <div class="error-mensaje"></div>
+                    </div>
+
+                </div>
+                <!--Campo radio para elegir si quiere la visita guiada -->
+                <div class="campo radio-group">
+                    <span>¿Deseas visita guiada?</span>
+                    <div class="radio-options">
+                        <label><input type="radio" name="guiada" value="si" required> Sí</label>
+                        <label><input type="radio" name="guiada" value="no"> No</label>
+                    </div>
+                    <div class="error-mensaje"></div>
+                </div>
+                <!--En el caso de que quiera visita guiada tiene que elegir un idioma-->
+                <div class="campo">
+                    <label for="idioma">Idioma de la visita</label>
+                    <select id="idioma">
+                        <option value="">Seleccione idioma</option>
+                        <option value="es">Español</option>
+                        <option value="en">Inglés</option>
+                        <option value="fr">Francés</option>
+                    </select>
+                    <div class="error-mensaje"></div>
+                </div>
+                <!--Último campo del formulario checkbox-->
+                <div class="campo checkbox">
+                    <label>
+                        <input type="checkbox" id="twrminos" required>
+                        Acepto los terminos y condiciones del museo
+                    </label>
+                    <div class="error-mensaje"></div>
+                </div>
+               
+                <!--Botón para enviar el formulario, como es el único botón no le he dado ni clase ni id-->
+                <button type="submit">Confirmar reserva</button>
+                
+                <!--div vacio donde se cargaran los mensajes dinamicamente desde el .js-->
+                <div id="mensajeFinal"></div>
+
+            </form>
+
+        </div>
+    </section>
+</main>
+
+<script src="validacionMuseo.js"></script>
+</body>
+</html>
